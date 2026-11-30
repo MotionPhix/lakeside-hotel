@@ -132,7 +132,8 @@ export default function Home({
                                     latitude={contact.latitude}
                                     longitude={contact.longitude}
                                     zoom={contact.map_zoom}
-                                    title={`Map showing ${site.name} in Senga Bay`}
+                                    layer="satellite"
+                                    title={`Satellite map showing ${site.name} in Senga Bay`}
                                 />
                             </div>
                         </Reveal>
@@ -461,7 +462,8 @@ export default function Home({
                                     latitude={contact.latitude}
                                     longitude={contact.longitude}
                                     zoom={contact.map_zoom}
-                                    title={`Map showing ${site.name} in Senga Bay`}
+                                    layer="satellite"
+                                    title={`Satellite map showing ${site.name} in Senga Bay`}
                                 />
                             </div>
                         </Reveal>
