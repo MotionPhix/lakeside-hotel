@@ -441,3 +441,47 @@ Also renamed the hero's first button from "Book Your Stay" to "Book now", which
 is what the header beside it has said since the navigation rework - two names
 for the same action, on the same screen. Seeder, factory, component fallback and
 a migration for rows already in the database.
+
+**2026-11-30 — the 404 page.** While checking the deploy, a mistyped URL was
+requested on the live site and came back as **one byte**: no header, no footer,
+no link home, nothing that said whose site it was. Every old wedding link and
+renamed room lands there.
+
+A 404 for a browser is now `public/error` - inside the normal shell, with the
+booking button still in the header and two ways out. The rule is narrow on
+purpose: only `GET`, only non-JSON, and not for `admin/*` (staff get the plain
+404, not the marketing shell), `build/*`, `bucket/*` or `storage/*` (a missing
+asset is not a page). Everything else keeps the response it expects, and a
+failed render falls back to the original rather than throwing on the way out.
+
+The first run of the tests failed with "Unable to locate file in Vite manifest:
+resources/js/pages/public/error.tsx" - a reminder that a new page is not usable
+until the assets are rebuilt, which is why `public/build` ships in the same
+commit.
+
+**Same day — 419, the one that costs a booking.** Reading the error page's own
+brief turned up a worse case than the 404. Sessions live two hours
+(`config/session.php`), which is shorter than a real booking conversation: the
+guest goes to find a passport, comes back, submits, and gets Laravel's stock
+"Page Expired" page - no indication that nothing was charged, no route back to
+the form.
+
+`abort(419)` now renders the same page with copy written for it: nothing was
+sent, nothing was charged, start again - the primary button goes back to
+`/booking`, not the homepage. Verified through the kernel: `POST /booking`
+returns 419 with `component public/error` and `status 419`; the test asserts the
+prop rather than the English, so rewording the page will not break it.
+
+**And 500, with one rule the others did not need.** A crash only gets the branded
+page when `app.debug` is off. In production that means the guest sees the site and
+the desk's phone number instead of a white page; on a developer's machine the
+stack trace stays exactly where it was, which is the difference between a site
+that is pleasant to visit and one that is possible to fix.
+
+**503 is not wired, on purpose.** It only appears under `artisan down`, and this
+project never enters maintenance mode - there is no such step in the runbook and
+no command that calls it. A page nobody can reach is not worth the code path.
+
+Live measurement that prompted all three: `POST /booking` with an expired token
+returns **419 and one byte** against the deployed build, so the blank screen is
+what a guest gets today, not the stock template seen locally with debug on.

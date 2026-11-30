@@ -1,0 +1,1 @@
+import{r as e}from"./wayfinder-C-Y0h3Pi.js";var t=e(`Check`,[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]);export{t};

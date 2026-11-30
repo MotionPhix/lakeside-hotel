@@ -4,6 +4,7 @@ use App\Enums\Role;
 use App\Models\RoomType;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('every public page renders for a visitor', function (string $routeName) {
@@ -316,4 +317,56 @@ test('the homepage loads its images in batches, not one query per card', functio
     expect(count($media))->toBeLessThan(15);
 
     DB::disableQueryLog();
+});
+
+test('a page that does not exist gets the site, not a blank screen', function () {
+    $this->seed();
+
+    $this->get('/no-such-page-at-all')
+        ->assertNotFound()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('public/error')
+            ->where('status', 404),
+        );
+});
+
+test('a caller that asked for json still gets json', function () {
+    $this->getJson('/no-such-page-at-all')
+        ->assertNotFound()
+        ->assertJsonStructure(['message']);
+});
+
+test('a missing file under the build directory is not a web page', function () {
+    $this->get('/build/assets/does-not-exist.js')->assertNotFound();
+});
+
+test('a form that timed out explains itself instead of saying Page Expired', function () {
+    Route::get('/__expired', fn () => abort(419))->middleware('web');
+
+    $this->get('/__expired')
+        ->assertStatus(419)
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('public/error')
+            ->where('status', 419),
+        );
+});
+
+test('a crash gets the site in production and the trace in development', function () {
+    Route::get('/__boom', fn () => throw new RuntimeException('boom'))->middleware('web');
+
+    config(['app.debug' => false]);
+
+    $this->get('/__boom')
+        ->assertStatus(500)
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('public/error')
+            ->where('status', 500),
+        );
+
+    config(['app.debug' => true]);
+
+    // Locally the stack trace is the point; replacing it with a friendly page
+    // would make the site harder to work on than it is to use.
+    // The exception's own words have to survive: that is what a developer reads.
+    $this->get('/__boom')->assertStatus(500)->assertSee('boom', false);
 });
