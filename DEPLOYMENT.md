@@ -210,6 +210,13 @@ php artisan cache:clear
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 
+`git pull` is the line that matters, not `git merge`. A `merge` reads the local
+remote-tracking ref, which nobody has updated since the last deploy, so it
+fast-forwards to the commit that was already checked out and reports success
+without moving anything. If the pull is scripted, write it as `git fetch` and
+then `git merge --ff-only origin/main` - the fetch is the half that goes to
+GitHub.
+
 `cache:clear` is not housekeeping. Hotel settings are cached (`Setting::values()`)
 for an hour, and a migration that changes one - the VAT rate, a policy default -
 writes with the query builder, which fires no model event. Without the clear, the
