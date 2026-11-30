@@ -153,16 +153,23 @@ export default function Contact({ attractions }: Props) {
                 </div>
             </Section>
 
-            <Section tone="sand" spacing="tight">
-                <div className="h-80 overflow-hidden rounded-xl border border-navy/10 lg:h-[26rem]">
-                    <MapEmbed
-                        latitude={contact.latitude}
-                        longitude={contact.longitude}
-                        zoom={contact.map_zoom}
-                        title={`Map showing ${site.name} in Senga Bay`}
-                    />
-                </div>
-            </Section>
+            {/*
+                The map is the section, not a card inside one: full browser
+                width, and as tall as the viewport that is left under the sticky
+                header, so it reads as a place rather than a picture of one. It
+                sits outside `Section` on purpose - that component applies the
+                shared content column, which is the thing being covered here.
+            */}
+            <div className="relative h-[calc(100svh-4.5rem)] min-h-80 w-full overflow-hidden">
+                <MapEmbed
+                    latitude={contact.latitude}
+                    longitude={contact.longitude}
+                    zoom={contact.map_zoom}
+                    layer="satellite"
+                    title={`Satellite map showing ${site.name} in Senga Bay`}
+                    className="absolute inset-0 h-full w-full"
+                />
+            </div>
 
             {attractions.length > 0 && (
                 <Section tone="white">

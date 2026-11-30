@@ -12,15 +12,23 @@ export function MapEmbed({
     longitude,
     zoom = 14,
     title,
+    layer = 'roadmap',
     className,
 }: {
     latitude: number;
     longitude: number;
     zoom?: number;
     title: string;
+    /** `satellite` asks for imagery instead of the drawn street map. */
+    layer?: 'roadmap' | 'satellite';
     className?: string;
 }) {
-    const src = `https://www.google.com/maps?q=${latitude},${longitude}&z=${zoom}&output=embed`;
+    // `t=k` is Google's satellite layer on this endpoint; the same URL without
+    // it returns the street map, which is what the home page and about page
+    // still want.
+    const src = `https://www.google.com/maps?q=${latitude},${longitude}&z=${zoom}${
+        layer === 'satellite' ? '&t=k' : ''
+    }&output=embed`;
 
     return (
         <iframe
