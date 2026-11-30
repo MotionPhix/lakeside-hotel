@@ -111,7 +111,7 @@ export function HomeHero({
                         <Button asChild size="lg">
                             <Link href={bookingHref}>
                                 <CalendarCheck />
-                                {slide.cta_label ?? 'Book Your Stay'}
+                                {slide.cta_label ?? 'Book now'}
                             </Link>
                         </Button>
                     ) : null}

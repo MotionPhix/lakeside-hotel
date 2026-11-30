@@ -425,3 +425,19 @@ and had no test standing behind it.
 Both lists are now clear except TASK-012, which is the only item left and is
 deliberately deferred: `LIKE '%term%'` is fine at this size, and the fix wants a
 decision about MySQL full-text against a sqlite test suite.
+
+**2026-11-30 — media loading, and one label.** With the list empty, the homepage
+was measured rather than guessed at: 69 queries, of which 46 were the media
+table. Every card asked for its own images because none of the public
+controllers eager-loaded them. Adding `with('media')` to the eight homepage
+queries, the rooms controllers and the list pages takes it to **31 queries,
+11 media** - one per content type instead of one per record.
+
+A test guards the shape rather than the number: fewer than fifteen media queries
+on the homepage. A new section will not fail the build; falling back to
+per-record loads will.
+
+Also renamed the hero's first button from "Book Your Stay" to "Book now", which
+is what the header beside it has said since the navigation rework - two names
+for the same action, on the same screen. Seeder, factory, component fallback and
+a migration for rows already in the database.

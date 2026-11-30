@@ -32,7 +32,7 @@ class HomeController extends Controller
     {
         return Inertia::render('public/home', [
             'heroSlides' => SitePresenter::collection(
-                HeroSlide::query()->active()->get(),
+                HeroSlide::query()->active()->with('media')->get(),
                 'heroSlide',
             ),
             'about' => SitePresenter::contentBlock(ContentBlock::forKey('about')),
@@ -46,27 +46,27 @@ class HomeController extends Controller
             ),
             'diningVenues' => $this->diningVenues(),
             'activities' => SitePresenter::collection(
-                Activity::query()->active()->featured()->limit(6)->get(),
+                Activity::query()->active()->featured()->with('media')->limit(6)->get(),
                 'activity',
             ),
             'conferencePackages' => SitePresenter::collection(
-                ConferencePackage::query()->active()->featured()->get(),
+                ConferencePackage::query()->active()->featured()->with('media')->get(),
                 'conferencePackage',
             ),
             'gallery' => SitePresenter::collection(
-                GalleryItem::query()->active()->featured()->limit(8)->get(),
+                GalleryItem::query()->active()->featured()->with('media')->limit(8)->get(),
                 'galleryItem',
             ),
             'testimonials' => SitePresenter::collection(
-                Testimonial::query()->approved()->featured()->limit(6)->get(),
+                Testimonial::query()->approved()->featured()->with('media')->limit(6)->get(),
                 'testimonial',
             ),
             'offers' => SitePresenter::collection(
-                Offer::query()->live()->featured()->limit(3)->get(),
+                Offer::query()->live()->featured()->with('media')->limit(3)->get(),
                 'offer',
             ),
             'attractions' => SitePresenter::collection(
-                NearbyAttraction::query()->active()->limit(6)->get(),
+                NearbyAttraction::query()->active()->with('media')->limit(6)->get(),
                 'nearbyAttraction',
             ),
         ]);
@@ -83,12 +83,12 @@ class HomeController extends Controller
         $featured = RoomType::query()
             ->active()
             ->featured()
-            ->with('amenities')
+            ->with(['amenities', 'media'])
             ->get();
 
         return $featured->isNotEmpty()
             ? $featured
-            : RoomType::query()->active()->with('amenities')->limit(6)->get();
+            : RoomType::query()->active()->with(['amenities', 'media'])->limit(6)->get();
     }
 
     /**
@@ -120,7 +120,7 @@ class HomeController extends Controller
             DiningVenue::query()
                 ->active()
                 // One query for every menu on the strip, instead of one per venue.
-                ->with('availableMenuItems')
+                ->with(['availableMenuItems', 'media'])
                 ->get()
                 ->map(fn (DiningVenue $venue): array => SitePresenter::diningVenue($venue, true))
                 ->all(),

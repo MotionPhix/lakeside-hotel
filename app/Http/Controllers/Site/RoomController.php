@@ -20,7 +20,7 @@ class RoomController extends Controller
             'roomTypes' => SitePresenter::roomTypes(
                 RoomType::query()
                     ->active()
-                    ->with('amenities')
+                    ->with(['amenities', 'media'])
                     ->withCount('rooms')
                     ->get(),
                 true,
@@ -38,14 +38,14 @@ class RoomController extends Controller
 
         return Inertia::render('public/rooms/show', [
             'roomType' => SitePresenter::roomType(
-                $roomType->load('amenities')->loadCount('rooms'),
+                $roomType->load(['amenities', 'media'])->loadCount('rooms'),
                 true,
             ),
             'otherRoomTypes' => SitePresenter::roomTypes(
                 RoomType::query()
                     ->active()
                     ->whereKeyNot($roomType->getKey())
-                    ->with('amenities')
+                    ->with(['amenities', 'media'])
                     ->withCount('rooms')
                     ->limit(3)
                     ->get(),

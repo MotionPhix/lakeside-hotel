@@ -226,7 +226,7 @@ We can collect you from Kamuzu International Airport. Please request your transf
             [
                 'headline' => 'Your Lakeside Escape in Senga Bay',
                 'subheadline' => 'Wake up to Lake Malawi at your window. Forty two rooms, from standard doubles to executive suites, on a quiet stretch of shoreline.',
-                'cta_label' => 'Book Your Stay',
+                'cta_label' => 'Book now',
                 'cta_url' => '/booking',
                 'secondary_cta_label' => 'Explore Rooms',
                 'secondary_cta_url' => '/rooms',

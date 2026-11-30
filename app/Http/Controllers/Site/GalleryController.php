@@ -17,7 +17,7 @@ class GalleryController extends Controller
     public function index(): Response
     {
         /** @var Collection<int, GalleryItem> $items */
-        $items = GalleryItem::query()->active()->get();
+        $items = GalleryItem::query()->active()->with('media')->get();
 
         return Inertia::render('public/gallery', [
             'items' => SitePresenter::collection($items, 'galleryItem'),

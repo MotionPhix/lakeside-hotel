@@ -21,6 +21,7 @@ class DiningController extends Controller
             'venues' => array_values(
                 DiningVenue::query()
                     ->active()
+                    ->with('media')
                     ->get()
                     ->map(fn (DiningVenue $venue): array => SitePresenter::diningVenue($venue, true))
                     ->all(),

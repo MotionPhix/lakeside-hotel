@@ -17,7 +17,7 @@ class ActivityController extends Controller
     {
         return Inertia::render('public/activities', [
             'activities' => SitePresenter::collection(
-                Activity::query()->active()->get(),
+                Activity::query()->active()->with('media')->get(),
                 'activity',
             ),
         ]);

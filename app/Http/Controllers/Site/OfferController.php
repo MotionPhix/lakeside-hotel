@@ -17,7 +17,7 @@ class OfferController extends Controller
     {
         return Inertia::render('public/offers', [
             'offers' => SitePresenter::collection(
-                Offer::query()->live()->get(),
+                Offer::query()->live()->with('media')->get(),
                 'offer',
             ),
         ]);

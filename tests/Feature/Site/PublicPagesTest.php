@@ -292,3 +292,28 @@ test('the staff dashboard does not carry the public structured data', function (
         ->assertOk()
         ->assertDontSee('application/ld+json', false);
 });
+
+test('the homepage loads its images in batches, not one query per card', function () {
+    $this->seed();
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $this->get(route('home'))->assertOk();
+
+    $media = array_values(array_filter(
+        DB::getQueryLog(),
+        fn (array $query): bool => preg_match('/from ["`]media["`]/', $query['query']) === 1,
+    ));
+
+    /*
+     * One query per content type, not one per record. Before the controllers
+     * asked for `media` up front this was forty-six: every hero slide, room
+     * card, gallery tile and testimonial fetched its own. The ceiling is loose
+     * on purpose - a new section should not fail the build - but falling back
+     * to per-record loads would.
+     */
+    expect(count($media))->toBeLessThan(15);
+
+    DB::disableQueryLog();
+});

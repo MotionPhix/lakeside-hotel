@@ -20,7 +20,7 @@ class HeroSlideFactory extends Factory
         return [
             'headline' => fake()->sentence(4),
             'subheadline' => fake()->sentence(12),
-            'cta_label' => 'Book Your Stay',
+            'cta_label' => 'Book now',
             'cta_url' => '/booking',
             'secondary_cta_label' => 'Explore Rooms',
             'secondary_cta_url' => '/rooms',

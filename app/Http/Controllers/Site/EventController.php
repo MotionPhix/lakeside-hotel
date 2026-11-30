@@ -19,8 +19,8 @@ class EventController extends Controller
      */
     public function index(): Response
     {
-        $packages = ConferencePackage::query()->active()->get();
-        $halls = ConferenceHall::query()->active()->get();
+        $packages = ConferencePackage::query()->active()->with('media')->get();
+        $halls = ConferenceHall::query()->active()->with('media')->get();
 
         $for = fn (array $types): array => SitePresenter::collection(
             $packages->filter(fn (ConferencePackage $package): bool => in_array($package->type, $types, true))->values(),

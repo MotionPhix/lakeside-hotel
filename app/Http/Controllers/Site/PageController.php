@@ -24,7 +24,7 @@ class PageController extends Controller
             'about' => SitePresenter::contentBlock(ContentBlock::forKey('about')),
             'lake' => SitePresenter::contentBlock(ContentBlock::forKey('about.lake')),
             'attractions' => SitePresenter::collection(
-                NearbyAttraction::query()->active()->get(),
+                NearbyAttraction::query()->active()->with('media')->get(),
                 'nearbyAttraction',
             ),
         ]);
