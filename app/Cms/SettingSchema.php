@@ -163,7 +163,6 @@ final class SettingSchema
                     ['key' => 'hotel.whatsapp', 'label' => 'WhatsApp', 'control' => self::TEXT, 'help' => 'Include the country code.', 'rules' => ['string', 'max:40']],
                     ['key' => 'hotel.email', 'label' => 'Reservations email', 'control' => self::EMAIL, 'rules' => ['email', 'max:255']],
                     ['key' => 'hotel.marketing_email', 'label' => 'Marketing email', 'control' => self::EMAIL, 'rules' => ['email', 'max:255']],
-                    ['key' => 'hotel.events_email', 'label' => 'Events email', 'control' => self::EMAIL, 'rules' => ['email', 'max:255']],
                     ['key' => 'hotel.website', 'label' => 'Website', 'control' => self::TEXT, 'rules' => ['string', 'max:255']],
                     ['key' => 'hotel.latitude', 'label' => 'Latitude', 'control' => self::TEXT, 'help' => 'Used by the map on the contact page.', 'rules' => ['string', 'max:32']],
                     ['key' => 'hotel.longitude', 'label' => 'Longitude', 'control' => self::TEXT, 'rules' => ['string', 'max:32']],

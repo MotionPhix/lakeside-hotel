@@ -18,7 +18,6 @@ export type SiteContact = {
     phone: string;
     whatsapp: string;
     email: string;
-    events_email: string;
     latitude: number;
     longitude: number;
     map_zoom: number;

@@ -61,7 +61,6 @@ class SitePresenter
                 'phone' => $get('hotel.phone'),
                 'whatsapp' => $get('hotel.whatsapp'),
                 'email' => $get('hotel.email'),
-                'events_email' => $get('hotel.events_email'),
                 'latitude' => (float) $get('hotel.latitude', '-13.7167'),
                 'longitude' => (float) $get('hotel.longitude', '34.6167'),
                 'map_zoom' => (int) $get('hotel.map_zoom', '14'),

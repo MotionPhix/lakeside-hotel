@@ -33,16 +33,17 @@ export default function Contact({ attractions }: Props) {
             href: whatsappLink(site),
         },
         {
+            /*
+             * One address for both, because that is what the two cards were:
+             * "Reservations" and "Events and conferences" pointed at
+             * reservations@lakesidehotelmw.net, printed twice on one screen.
+             * The label says both so a bride planning a wedding still sees
+             * herself here.
+             */
             icon: Mail,
-            label: 'Reservations',
+            label: 'Reservations and events',
             value: contact.email,
             href: `mailto:${contact.email}`,
-        },
-        {
-            icon: Mail,
-            label: 'Events and conferences',
-            value: contact.events_email,
-            href: `mailto:${contact.events_email}`,
         },
         {
             icon: Clock,

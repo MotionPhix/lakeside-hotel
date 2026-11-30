@@ -52,7 +52,6 @@ class SiteContentSeeder extends Seeder
             ['hotel.whatsapp', '+265 999 311 228', 'contact', 'string'],
             ['hotel.email', 'reservations@lakesidehotelmw.net', 'contact', 'email'],
             ['hotel.marketing_email', 'marketing@lakesidehotelmw.net', 'contact', 'email'],
-            ['hotel.events_email', 'reservations@lakesidehotelmw.net', 'contact', 'email'],
             ['hotel.website', 'https://www.lakesidehotelmw.net', 'contact', 'string'],
             ['hotel.latitude', '-13.716700', 'contact', 'string'],
             ['hotel.longitude', '34.616700', 'contact', 'string'],
