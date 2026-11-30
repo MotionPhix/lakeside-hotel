@@ -102,11 +102,18 @@ export default function About({ about, lake, attractions }: Props) {
                         </Reveal>
                         <Reveal delay={100}>
                             <div className="h-72 overflow-hidden rounded-xl border border-navy/10 lg:h-96">
+                                {/*
+                                    Imagery here too, so the three pages that
+                                    show the bay show the same thing. Placement
+                                    is untouched: same card, same 288px / 384px
+                                    heights, same one-step-in zoom.
+                                */}
                                 <MapEmbed
                                     latitude={contact.latitude}
                                     longitude={contact.longitude}
                                     zoom={contact.map_zoom + 1}
-                                    title={`Map of ${site.name} and the surrounding bay`}
+                                    layer="satellite"
+                                    title={`Satellite map of ${site.name} and the surrounding bay`}
                                 />
                             </div>
                         </Reveal>
